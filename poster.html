@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>專題成果海報 - VoiceStream</title>
+    <link rel="stylesheet" href="style.css">
+    <style>
+        .poster-wrapper {
+            padding: 40px 20px 60px 20px;
+            text-align: center;
+        }
+
+        /* 海報展示框 */
+        .poster-frame {
+            max-width: 650px;
+            margin: 25px auto 35px auto;
+            background-color: #161b22;
+            padding: 15px;
+            border-radius: 12px;
+            border: 1px solid #30363d;
+            box-shadow: 0 15px 35px rgba(0, 0, 0, 0.6);
+        }
+
+        .poster-frame img {
+            width: 100%;
+            height: auto;
+            display: block;
+            border-radius: 8px;
+            cursor: zoom-in;
+            transition: transform 0.3s ease;
+        }
+
+        .poster-frame img:hover {
+            transform: scale(1.01);
+        }
+
+        .back-btn {
+            display: inline-block;
+            padding: 12px 26px;
+            background-color: #238636;
+            color: #ffffff;
+            text-decoration: none;
+            border-radius: 8px;
+            font-weight: bold;
+            transition: background-color 0.3s;
+        }
+
+        .back-btn:hover {
+            background-color: #2ea043;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="container poster-wrapper">
+        <h1 style="color: #58a6ff; font-size: 26px; margin-bottom: 10px;">專題成果海報</h1>
+        <p style="color: #8b949e; font-size: 15px;">點擊海報圖片可開新分頁檢視原尺寸細節</p>
+
+        <!-- 海報圖片區 -->
+        <div class="poster-frame">
+            <a href="01.png" target="_blank" title="點擊查看完整大圖">
+                <img src="01.png" alt="影音平台語音聲控系統專題海報">
+            </a>
+        </div>
+
+        <div>
+            <a href="index.html" class="back-btn">⬅ 返回專題首頁</a>
+        </div>
+    </div>
+
+</body>
+</html>

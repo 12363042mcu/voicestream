@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>專題展示影片 - VoiceStream</title>
+    <link rel="stylesheet" href="style.css">
+    <style>
+        .video-wrapper {
+            padding: 40px 20px 60px 20px;
+            text-align: center;
+        }
+
+        /* 本地端 MP4 播放器外框 */
+        .local-video-box {
+            max-width: 850px;
+            margin: 25px auto 35px auto;
+            background-color: #161b22;
+            padding: 12px;
+            border-radius: 12px;
+            border: 1px solid #30363d;
+            box-shadow: 0 15px 35px rgba(0, 0, 0, 0.6);
+        }
+
+        .local-video-box video {
+            width: 100%;
+            border-radius: 8px;
+            display: block;
+            outline: none;
+        }
+
+        .back-btn {
+            display: inline-block;
+            padding: 12px 26px;
+            background-color: #238636;
+            color: #ffffff;
+            text-decoration: none;
+            border-radius: 8px;
+            font-weight: bold;
+            transition: background-color 0.3s;
+        }
+
+        .back-btn:hover {
+            background-color: #2ea043;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="container video-wrapper">
+        <h1 style="color: #58a6ff; font-size: 26px; margin-bottom: 10px;">專題實機展示影片</h1>
+        <p style="color: #8b949e; font-size: 15px;">跨平台語音聲控中控系統 — 實際操作與語音辨識演示</p>
+
+        <!-- 本地端 MP4 播放器 -->
+        <div class="local-video-box">
+            <video controls playsinline preload="metadata">
+                <source src="demo.mp4" type="video/mp4">
+                您的瀏覽器不支援影片播放標籤。
+            </video>
+        </div>
+
+        <div>
+            <a href="index.html" class="back-btn">⬅ 返回專題首頁</a>
+        </div>
+    </div>
+
+</body>
+</html>

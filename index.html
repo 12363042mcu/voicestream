@@ -16,8 +16,8 @@
                 資訊工程學系 專題成果介紹
             </div>
             <nav>
-                <a href="coming_soon.html">海報</a>
-                <a href="coming_soon.html">介紹影片</a>
+                <a href="poster.html">海報</a>
+                <a href="video.html">介紹影片</a>
                 <a href="project_book.html" target="_blank">專刊</a>
             </nav>
         </div>
@@ -87,7 +87,7 @@
 
 
         <!-- 卡片下方的通用功能按鈕 -->
-    <div style="text-align: center; margin-top: -20px; margin-bottom: 50px;">
+<div class="cta-box" style="text-align: center; margin-top: -20px; margin-bottom: 50px;">
         <a href="common_features.html" style="
              display: inline-block;
             padding: 12px 28px;
@@ -111,12 +111,56 @@
 
         <!-- 頁尾 -->
         <footer>
-            <p><strong>網頁設計 期中作業</strong></p>
+            <p><strong>網頁設計 期末作業</strong></p>
            
             <p>© 2026 VoiceStream Project. All Rights Reserved.</p>
              <p>12363042陳堂莘</p>
         </footer>
     </div>
+<!-- 1. 引入 GSAP 核心庫與 ScrollTrigger 滾動外掛 -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
 
+    <script>
+        // 註冊 ScrollTrigger 外掛
+        gsap.registerPlugin(ScrollTrigger);
+
+        // 2. 首頁進場時間軸動畫 (Timeline)
+        const introTl = gsap.timeline({ defaults: { ease: "power3.out" } });
+
+        introTl
+            .from(".nav-bar", { y: -25, opacity: 0, duration: 0.5 })
+            .from(".hero", { y: 30, opacity: 0, duration: 0.7 }, "-=0.2")
+            .from(".section-title", { y: 20, opacity: 0, duration: 0.5 }, "-=0.3")
+            .from(".platform-card", {
+                y: 40,
+                opacity: 0,
+                duration: 0.7,
+                stagger: 0.15,          // 三張卡片依序交錯彈出
+                clearProps: "transform" // 關鍵：動畫結束後清除 transform，避免干擾 3D 翻門
+            }, "-=0.2");
+
+        // 3. 往下滑動 ScrollTrigger 動畫 (觸發下方按鈕與頁尾)
+        gsap.from(".cta-box, .dashed-line, footer", {
+            scrollTrigger: {
+                trigger: ".platform-grid",
+                start: "bottom 88%",
+                toggleActions: "play none none reverse"
+            },
+            y: 25,
+            opacity: 0,
+            duration: 0.6,
+            stagger: 0.12,
+            ease: "power2.out"
+        });
+
+        // 4. 手機與平板輕點翻開卡片
+        document.querySelectorAll('.platform-card').forEach(card => {
+            card.addEventListener('click', function () {
+                this.classList.toggle('flipped');
+            });
+        });
+    </script>
+</body>
 </body>
 </html>

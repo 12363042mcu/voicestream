@@ -5,14 +5,32 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>跨平台通用語音指令 - VoiceStream</title>
     <link rel="stylesheet" href="style.css">
+    <!-- 引入 jQuery -->
+    <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
 </head>
 <body>
-    <div class="container" style="padding-top: 50px;">
-        <h1 style="color: #58a6ff; text-align: center; margin-bottom: 20px;">跨影音平台通用語音指令</h1>
-        <p style="text-align: center; color: #8b949e; margin-bottom: 40px;">以下語音指令在 YouTube、Netflix 及 Bilibili 皆能無縫支援操控：</p>
+    <div class="container" style="padding-top: 50px; padding-bottom: 50px;">
+        <h1 style="color: #58a6ff; text-align: center; margin-bottom: 15px;">跨影音平台通用語音指令</h1>
+        <p style="text-align: center; color: #8b949e; margin-bottom: 25px;">以下語音指令在 YouTube、Netflix 及 Bilibili 皆能無縫支援操控：</p>
 
-        <!-- 表格或清單展示 -->
-        <table style="width: 100%; border-collapse: collapse; background-color: #161b22; border-radius: 8px; overflow: hidden;">
+        <!-- jQuery 即時搜尋與分類篩選區 -->
+        <div style="text-align: center; margin-bottom: 25px;">
+            <input type="text" id="cmd-search" placeholder="🔍 輸入關鍵字篩選（例如：暫停、快轉、全螢幕、1 號...）" 
+                   style="width: 100%; max-width: 480px; padding: 12px 18px; border-radius: 8px; border: 1.5px solid #58a6ff; background-color: #161b22; color: #ffffff; font-size: 15px; outline: none; margin-bottom: 12px;">
+            
+            <!-- 快速篩選標籤按鈕 -->
+            <div style="display: flex; justify-content: center; gap: 10px; flex-wrap: wrap;">
+                <button type="button" class="filter-btn" data-keyword="" style="padding: 6px 14px; border-radius: 20px; border: 1px solid #58a6ff; background: #58a6ff; color: #0f1117; font-weight: bold; cursor: pointer;">全部顯示</button>
+                <button type="button" class="filter-btn" data-keyword="播放" style="padding: 6px 14px; border-radius: 20px; border: 1px solid #30363d; background: #161b22; color: #c9d1d9; cursor: pointer;">播放控制</button>
+                <button type="button" class="filter-btn" data-keyword="快轉" style="padding: 6px 14px; border-radius: 20px; border: 1px solid #30363d; background: #161b22; color: #c9d1d9; cursor: pointer;">快轉倒退</button>
+                <button type="button" class="filter-btn" data-keyword="全螢幕" style="padding: 6px 14px; border-radius: 20px; border: 1px solid #30363d; background: #161b22; color: #c9d1d9; cursor: pointer;">視窗全螢幕</button>
+                <button type="button" class="filter-btn" data-keyword="音量" style="padding: 6px 14px; border-radius: 20px; border: 1px solid #30363d; background: #161b22; color: #c9d1d9; cursor: pointer;">音量調整</button>
+                <button type="button" class="filter-btn" data-keyword="編號" style="padding: 6px 14px; border-radius: 20px; border: 1px solid #30363d; background: #161b22; color: #c9d1d9; cursor: pointer;">浮層編號</button>
+            </div>
+        </div>
+
+        <!-- 指令表格 -->
+        <table id="cmd-table" style="width: 100%; border-collapse: collapse; background-color: #161b22; border-radius: 8px; overflow: hidden;">
             <thead>
                 <tr style="background-color: #21262d; color: #58a6ff; text-align: left;">
                     <th style="padding: 15px 20px;">功能分類</th>
@@ -21,27 +39,27 @@
                 </tr>
             </thead>
             <tbody style="color: #c9d1d9;">
-                <tr style="border-bottom: 1px solid #30363d;">
+                <tr style="border-bottom: 1px solid #30363d; transition: background-color 0.2s;">
                     <td style="padding: 15px 20px;">播放控制</td>
                     <td style="padding: 15px 20px; color: #3fb950;">「暫停」/「播放」</td>
                     <td style="padding: 15px 20px;">切換當前影片播放狀態</td>
                 </tr>
-                <tr style="border-bottom: 1px solid #30363d;">
+                <tr style="border-bottom: 1px solid #30363d; transition: background-color 0.2s;">
                     <td style="padding: 15px 20px;">時間軸控制</td>
                     <td style="padding: 15px 20px; color: #3fb950;">「快轉 10 秒」/「倒退 10 秒」</td>
                     <td style="padding: 15px 20px;">跳轉影片進度</td>
                 </tr>
-                <tr style="border-bottom: 1px solid #30363d;">
+                <tr style="border-bottom: 1px solid #30363d; transition: background-color 0.2s;">
                     <td style="padding: 15px 20px;">視窗與全螢幕</td>
                     <td style="padding: 15px 20px; color: #3fb950;">「開啟全螢幕」/「退出全螢幕」</td>
                     <td style="padding: 15px 20px;">最大化或還原畫面</td>
                 </tr>
-                <tr style="border-bottom: 1px solid #30363d;">
+                <tr style="border-bottom: 1px solid #30363d; transition: background-color 0.2s;">
                     <td style="padding: 15px 20px;">音量調整</td>
                     <td style="padding: 15px 20px; color: #3fb950;">「音量調大」/「靜音」</td>
                     <td style="padding: 15px 20px;">調整或關閉系統播放音量</td>
                 </tr>
-                <tr>
+                <tr style="transition: background-color 0.2s;">
                     <td style="padding: 15px 20px;">浮層編號點選</td>
                     <td style="padding: 15px 20px; color: #3fb950;">「點擊 1 號」/「點擊 5 號」</td>
                     <td style="padding: 15px 20px;">語音直接選取畫面上標註的影片卡片</td>
@@ -51,8 +69,42 @@
 
         <!-- 返回按鈕 -->
         <div style="text-align: center; margin-top: 40px;">
-            <a href="index.html" class="pdf-btn">⬅ 返回專題首頁</a>
+            <a href="index.html" style="display: inline-block; padding: 12px 26px; background-color: #238636; color: #ffffff; text-decoration: none; border-radius: 8px; font-weight: bold;">⬅ 返回專題首頁</a>
         </div>
     </div>
+
+    <script>
+        $(document).ready(function () {
+            // 1. 關鍵字即時過濾功能
+            $("#cmd-search").on("keyup", function () {
+                const keyword = $(this).val().toLowerCase().trim();
+                
+                $("#cmd-table tbody tr").filter(function () {
+                    const isMatch = $(this).text().toLowerCase().indexOf(keyword) > -1;
+                    $(this).toggle(isMatch);
+                });
+            });
+
+            // 2. 點擊上方分類標籤快速篩選
+            $(".filter-btn").on("click", function () {
+                const targetKeyword = $(this).data("keyword");
+                
+                $(".filter-btn").css({ "background": "#161b22", "color": "#c9d1d9", "border-color": "#30363d", "font-weight": "normal" });
+                $(this).css({ "background": "#58a6ff", "color": "#0f1117", "border-color": "#58a6ff", "font-weight": "bold" });
+
+                $("#cmd-search").val(targetKeyword).trigger("keyup");
+            });
+
+            // 3. 滑鼠移過表格列變色提示
+            $("#cmd-table tbody tr").hover(
+                function () {
+                    $(this).css("background-color", "#1f2937");
+                },
+                function () {
+                    $(this).css("background-color", "transparent");
+                }
+            );
+        });
+    </script>
 </body>
 </html>

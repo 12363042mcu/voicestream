@@ -173,35 +173,37 @@ nav a:hover {
 /* 平台主題色 */
 .yt-theme { background: linear-gradient(135deg, #cc0000, #990000); }
 .nf-theme { background: linear-gradient(135deg, #141414, #b81d24); }
-.bili-theme { background: linear-gradient(135deg, #ff9898), #00aeec; }
+.bili-theme {background: linear-gradient(135deg, #ff9898), #00aeec; } 
 
 /* --- 1. YouTube：向上平移遮罩滑出 (搭配 overflow: hidden) --- */
+
+/* --- 1. YouTube：向上平移遮罩滑出 (支援滑鼠懸停與手機點擊) --- */
 .yt-card {
     overflow: hidden;
 }
-.yt-card:hover .cover {
+.yt-card:hover .cover,
+.yt-card.flipped .cover {
     transform: translateY(-100%);
 }
 
-/* --- 2. Netflix：左側軸心 3D 單門掀開 (rotate3d) --- */
+/* --- 2. Netflix：左側軸心 3D 單門掀開 (支援滑鼠懸停與手機點擊) --- */
 .nf-card .cover {
     transform-origin: left center;
     transform-style: preserve-3d;
 }
-.nf-card:hover .cover {
+.nf-card:hover .cover,
+.nf-card.flipped .cover {
     transform: rotate3d(0, 1, 0, -105deg);
 }
 
-/* B 站左右兩扇門的共同樣式 */
+/* --- 3. Bilibili：左右兩扇門的共同樣式 (關鍵定位與無縫漸層) --- */
 .bili-door {
     position: absolute;
     top: 0;
     width: 50%;
     height: 100%;
-    /* 漸層寫在這裡 */
     background: linear-gradient(135deg, #00aeec, #ff9898);
-    /* 關鍵 1：背景寬度設為 200%，也就是剛好等於整張卡片寬 */
-    background-size: 200% 100%; 
+    background-size: 200% 100%;
     display: flex;
     align-items: center;
     font-size: 20px;
@@ -212,31 +214,34 @@ nav a:hover {
     z-index: 2;
 }
 
-/* 左半邊門：只取漸層的左半邊 (0% 起始處) */
+/* 左半邊門 */
 .bili-door-left {
     left: 0;
     justify-content: flex-end;
     padding-right: 2px;
     border-radius: 12px 0 0 12px;
     transform-origin: left center;
-    background-position: left center; /* 關鍵 2：抓取左半部漸層 */
+    background-position: left center;
 }
 
-/* 右半邊門：只取漸層的右半邊 (100% 結束處) */
+/* 右半邊門 */
 .bili-door-right {
     right: 0;
     justify-content: flex-start;
     padding-left: 2px;
     border-radius: 0 12px 12px 0;
     transform-origin: right center;
-    background-position: right center; /* 關鍵 3：抓取右半部漸層 */
+    background-position: right center;
 }
 
-.bili-card:hover .bili-door-left {
+/* B 站雙開門觸發動畫 (支援滑鼠懸停與手機點擊) */
+.bili-card:hover .bili-door-left,
+.bili-card.flipped .bili-door-left {
     transform: rotateY(-110deg);
 }
 
-.bili-card:hover .bili-door-right {
+.bili-card:hover .bili-door-right,
+.bili-card.flipped .bili-door-right {
     transform: rotateY(110deg);
 }
 
